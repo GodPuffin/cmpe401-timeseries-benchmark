@@ -1,0 +1,255 @@
+TF GPUs: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+== 2026-11-28 15:45:52 job start on Carbon
+NVIDIA GeForce RTX 4060 Laptop GPU, 621.14, 8188 MiB
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795909553.411392    7104 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795909554.721290    7104 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+W0000 00:00:1795909565.248294    7104 gpu_bfc_allocator.cc:47] Overriding orig_value setting because the TF_FORCE_GPU_ALLOW_GROWTH environment variable is set. Original config value was false.
+Model: "functional"
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┓
+┃ Layer (type)        ┃ Output Shape      ┃    Param # ┃ Connected to      ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━┩
+│ input_layer         │ (None, 500, 1)    │          0 │ -                 │
+│ (InputLayer)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ multi_head_attenti… │ (None, 500, 1)    │      7,169 │ input_layer[0][0… │
+│ (MultiHeadAttentio… │                   │            │ input_layer[0][0] │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dropout_1 (Dropout) │ (None, 500, 1)    │          0 │ multi_head_atten… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ layer_normalization │ (None, 500, 1)    │          2 │ dropout_1[0][0]   │
+│ (LayerNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ add (Add)           │ (None, 500, 1)    │          0 │ layer_normalizat… │
+│                     │                   │            │ input_layer[0][0] │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d (Conv1D)     │ (None, 500, 4)    │          8 │ add[0][0]         │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dropout_2 (Dropout) │ (None, 500, 4)    │          0 │ conv1d[0][0]      │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_1 (Conv1D)   │ (None, 500, 1)    │          5 │ dropout_2[0][0]   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ layer_normalizatio… │ (None, 500, 1)    │          2 │ conv1d_1[0][0]    │
+│ (LayerNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ add_1 (Add)         │ (None, 500, 1)    │          0 │ layer_normalizat… │
+│                     │                   │            │ add[0][0]         │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ multi_head_attenti… │ (None, 500, 1)    │      7,169 │ add_1[0][0],      │
+│ (MultiHeadAttentio… │                   │            │ add_1[0][0]       │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dropout_4 (Dropout) │ (None, 500, 1)    │          0 │ multi_head_atten… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ layer_normalizatio… │ (None, 500, 1)    │          2 │ dropout_4[0][0]   │
+│ (LayerNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ add_2 (Add)         │ (None, 500, 1)    │          0 │ layer_normalizat… │
+│                     │                   │            │ add_1[0][0]       │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_2 (Conv1D)   │ (None, 500, 4)    │          8 │ add_2[0][0]       │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dropout_5 (Dropout) │ (None, 500, 4)    │          0 │ conv1d_2[0][0]    │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_3 (Conv1D)   │ (None, 500, 1)    │          5 │ dropout_5[0][0]   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ layer_normalizatio… │ (None, 500, 1)    │          2 │ conv1d_3[0][0]    │
+│ (LayerNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ add_3 (Add)         │ (None, 500, 1)    │          0 │ layer_normalizat… │
+│                     │                   │            │ add_2[0][0]       │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ multi_head_attenti… │ (None, 500, 1)    │      7,169 │ add_3[0][0],      │
+│ (MultiHeadAttentio… │                   │            │ add_3[0][0]       │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dropout_7 (Dropout) │ (None, 500, 1)    │          0 │ multi_head_atten… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ layer_normalizatio… │ (None, 500, 1)    │          2 │ dropout_7[0][0]   │
+│ (LayerNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ add_4 (Add)         │ (None, 500, 1)    │          0 │ layer_normalizat… │
+│                     │                   │            │ add_3[0][0]       │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_4 (Conv1D)   │ (None, 500, 4)    │          8 │ add_4[0][0]       │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dropout_8 (Dropout) │ (None, 500, 4)    │          0 │ conv1d_4[0][0]    │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_5 (Conv1D)   │ (None, 500, 1)    │          5 │ dropout_8[0][0]   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ layer_normalizatio… │ (None, 500, 1)    │          2 │ conv1d_5[0][0]    │
+│ (LayerNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ add_5 (Add)         │ (None, 500, 1)    │          0 │ layer_normalizat… │
+│                     │                   │            │ add_4[0][0]       │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ multi_head_attenti… │ (None, 500, 1)    │      7,169 │ add_5[0][0],      │
+│ (MultiHeadAttentio… │                   │            │ add_5[0][0]       │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dropout_10          │ (None, 500, 1)    │          0 │ multi_head_atten… │
+│ (Dropout)           │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ layer_normalizatio… │ (None, 500, 1)    │          2 │ dropout_10[0][0]  │
+│ (LayerNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ add_6 (Add)         │ (None, 500, 1)    │          0 │ layer_normalizat… │
+│                     │                   │            │ add_5[0][0]       │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_6 (Conv1D)   │ (None, 500, 4)    │          8 │ add_6[0][0]       │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dropout_11          │ (None, 500, 4)    │          0 │ conv1d_6[0][0]    │
+│ (Dropout)           │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_7 (Conv1D)   │ (None, 500, 1)    │          5 │ dropout_11[0][0]  │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ layer_normalizatio… │ (None, 500, 1)    │          2 │ conv1d_7[0][0]    │
+│ (LayerNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ add_7 (Add)         │ (None, 500, 1)    │          0 │ layer_normalizat… │
+│                     │                   │            │ add_6[0][0]       │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ global_average_poo… │ (None, 1)         │          0 │ add_7[0][0]       │
+│ (GlobalAveragePool… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dense (Dense)       │ (None, 128)       │        256 │ global_average_p… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dropout_12          │ (None, 128)       │          0 │ dense[0][0]       │
+│ (Dropout)           │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dense_1 (Dense)     │ (None, 2)         │        258 │ dropout_12[0][0]  │
+└─────────────────────┴───────────────────┴────────────┴───────────────────┘
+ Total params: 29,258 (114.29 KB)
+ Trainable params: 29,258 (114.29 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/150
+W0000 00:00:1795909590.192159    7168 bfc_allocator.cc:383] Garbage collection: deallocate free memory regions (i.e., allocations) so that we can re-allocate a larger region to avoid OOM due to memory fragmentation. If you see this message frequently, you are running near the threshold of the available device memory and re-allocation may incur great performance overhead. You may try smaller batch sizes to observe the performance impact. Set TF_ENABLE_GPU_GARBAGE_COLLECTION=false if you'd like to disable this feature.
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 41s 362ms/step - loss: 0.6932 - sparse_categorical_accuracy: 0.5007 - val_loss: 0.6930 - val_sparse_categorical_accuracy: 0.5354
+Epoch 2/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 7s 163ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6929 - val_sparse_categorical_accuracy: 0.5354
+Epoch 3/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 10s 219ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6929 - val_sparse_categorical_accuracy: 0.5354
+Epoch 4/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 10s 212ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6928 - val_sparse_categorical_accuracy: 0.5354
+Epoch 5/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 8s 176ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6927 - val_sparse_categorical_accuracy: 0.5354
+Epoch 6/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 254ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6927 - val_sparse_categorical_accuracy: 0.5354
+Epoch 7/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 255ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6926 - val_sparse_categorical_accuracy: 0.5354
+Epoch 8/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 9s 196ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6925 - val_sparse_categorical_accuracy: 0.5354
+Epoch 9/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 10s 217ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6925 - val_sparse_categorical_accuracy: 0.5354
+Epoch 10/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 9s 210ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6925 - val_sparse_categorical_accuracy: 0.5354
+Epoch 11/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 7s 162ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6924 - val_sparse_categorical_accuracy: 0.5354
+Epoch 12/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 10s 212ms/step - loss: 0.6930 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6924 - val_sparse_categorical_accuracy: 0.5354
+Epoch 13/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 238ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6924 - val_sparse_categorical_accuracy: 0.5354
+Epoch 14/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 9s 196ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6924 - val_sparse_categorical_accuracy: 0.5354
+Epoch 15/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 253ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6924 - val_sparse_categorical_accuracy: 0.5354
+Epoch 16/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 254ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+Epoch 17/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 9s 196ms/step - loss: 0.6930 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6924 - val_sparse_categorical_accuracy: 0.5354
+Epoch 18/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 253ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+Epoch 19/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 254ms/step - loss: 0.6930 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+Epoch 20/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 9s 197ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6922 - val_sparse_categorical_accuracy: 0.5354
+Epoch 21/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 253ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+Epoch 22/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 253ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6924 - val_sparse_categorical_accuracy: 0.5354
+Epoch 23/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 9s 196ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+Epoch 24/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 253ms/step - loss: 0.6930 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+Epoch 25/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 9s 199ms/step - loss: 0.6930 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6922 - val_sparse_categorical_accuracy: 0.5354
+Epoch 26/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 255ms/step - loss: 0.6930 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+Epoch 27/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 252ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6922 - val_sparse_categorical_accuracy: 0.5354
+Epoch 28/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 9s 197ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+Epoch 29/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 254ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6924 - val_sparse_categorical_accuracy: 0.5354
+Epoch 30/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 253ms/step - loss: 0.6930 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+Epoch 31/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 9s 198ms/step - loss: 0.6930 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6922 - val_sparse_categorical_accuracy: 0.5354
+Epoch 32/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 251ms/step - loss: 0.6930 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+Epoch 33/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 253ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6922 - val_sparse_categorical_accuracy: 0.5354
+Epoch 34/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 9s 197ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+Epoch 35/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 251ms/step - loss: 0.6930 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+Epoch 36/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 254ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+Epoch 37/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 9s 195ms/step - loss: 0.6932 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6922 - val_sparse_categorical_accuracy: 0.5354
+Epoch 38/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 253ms/step - loss: 0.6930 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+Epoch 39/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 253ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6922 - val_sparse_categorical_accuracy: 0.5354
+Epoch 40/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 9s 197ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+Epoch 41/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 253ms/step - loss: 0.6930 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+Epoch 42/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 9s 196ms/step - loss: 0.6931 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6924 - val_sparse_categorical_accuracy: 0.5354
+Epoch 43/150
+
+45/45 ━━━━━━━━━━━━━━━━━━━━ 11s 253ms/step - loss: 0.6932 - sparse_categorical_accuracy: 0.5069 - val_loss: 0.6923 - val_sparse_categorical_accuracy: 0.5354
+
+42/42 ━━━━━━━━━━━━━━━━━━━━ 8s 115ms/step - loss: 0.6928 - sparse_categorical_accuracy: 0.5159
+== 2026-11-28 15:54:04 job end, wall time 492 s

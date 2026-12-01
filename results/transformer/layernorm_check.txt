@@ -1,0 +1,32 @@
+# Output of: uv run experiments/check_layernorm.py   (CPU only; tensorflow-cpu 2.21.0, keras 3.15.1, Python 3.12)
+keras 3.15.1 | tensorflow 2.21.0
+functions taken from baselines/: ['transformer_encoder', 'build_model']
+
+1. LayerNormalization(epsilon=1e-6) on inputs of shape (2, 5, 1)
+   input : [ 1.764  0.4    0.979  2.241  1.868 -0.977  0.95  -0.151 -0.103  0.411]
+   output: [0. 0. 0. 0. 0. 0. 0. 0. 0. 0.] (beta is initialized to 0)
+   output with beta = 0.7: [0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7]
+   d(output)/d(input): [0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+
+2. Official model at initialization (seed 1), 16 test series
+   total params: 29258
+   pooled feature shape: (None, 1) | values: [ 0.e+00  0.e+00 -1.e-06 -1.e-06  1.e-06 -0.e+00  2.e-06 -3.e-06  1.e-06
+  0.e+00  0.e+00 -1.e-06  1.e-06 -0.e+00 -1.e-06 -1.e-06]
+   P(class 1): [0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5]
+   max |P - P(time axis shuffled)|: 5.960464477539063e-08
+   gradient norm per weight group (all blocks together), one batch of 16:
+     multi_head_attention/kernel              0.000e+00
+     multi_head_attention/bias                0.000e+00
+     layer_normalization/gamma                0.000e+00
+     layer_normalization/beta                 1.188e-01
+     conv1d/kernel                            0.000e+00
+     conv1d/bias                              0.000e+00
+     dense/kernel                             7.920e-10
+     dense/bias                               2.302e-01
+
+3. Per-series mean of the FordA series
+   train: max |mean| = 1.05e-08, test: max |mean| = 1.34e-08; mean per-series std = 0.9990
+   class balance: train [1846, 1755] test [681, 639] -> majority-class test accuracy 0.5159
+
+4. Same model with GlobalAveragePooling1D(data_format='channels_first') (pre-a52a1c5 keras-io)
+   total params: 93130 | pooled feature shape: (None, 500)

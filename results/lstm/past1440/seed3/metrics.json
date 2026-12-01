@@ -1,0 +1,84 @@
+{
+  "model": "lstm",
+  "name": "past1440",
+  "seed": 3,
+  "smoke": false,
+  "command": "experiments/lstm_forecasting.py --name past1440 --past 1440 --seeds 1 2 3",
+  "config": {
+    "split_fraction": 0.715,
+    "step": 6,
+    "past": 1440,
+    "future": 72,
+    "learning_rate": 0.001,
+    "batch_size": 256,
+    "epochs": 10,
+    "patience": 5,
+    "units": 32,
+    "lstm_layers": 1,
+    "dropout": 0.0,
+    "results_dir": "results/lstm",
+    "data_dir": "data/jena"
+  },
+  "sequence_length": 240,
+  "n_params": 5153,
+  "n_val_windows": 116912,
+  "n_val_windows_with_sentinel": 1452,
+  "epochs_run": 7,
+  "early_stopped": true,
+  "final_train_loss": 0.10295198857784271,
+  "final_val_loss": 0.13660721480846405,
+  "best_epoch": 2,
+  "best_val_loss": 0.13516837358474731,
+  "val_final": {
+    "mse_norm": 0.13660726401339965,
+    "mae_c": 2.5066424424397216,
+    "rmse_c": 3.1915380411211247,
+    "mse_norm_clean": 0.135840411974419,
+    "mae_c_clean": 2.4987097040637223,
+    "rmse_c_clean": 3.1825675011903223,
+    "mae_c_sentinel_windows": 3.1374371896111457
+  },
+  "val_best_checkpoint": {
+    "mse_norm": 0.13516830890674958,
+    "mae_c": 2.4816713104022083,
+    "rmse_c": 3.1746844797247697,
+    "mse_norm_clean": 0.13346224991253477,
+    "mae_c_clean": 2.4665922603563852,
+    "rmse_c_clean": 3.15458584036986,
+    "mae_c_sentinel_windows": 3.680725799583117
+  },
+  "naive_baselines": {
+    "persistence_last": {
+      "mse_norm": 0.43184517731644556,
+      "mae_c": 4.403629139865881,
+      "rmse_c": 5.674494319764088,
+      "mse_norm_clean": 0.42805059621323727,
+      "mae_c_clean": 4.382267278711241,
+      "rmse_c_clean": 5.649508700351194,
+      "mae_c_sentinel_windows": 6.102279614325069
+    },
+    "persistence_24h": {
+      "mse_norm": 0.1532240795889764,
+      "mae_c": 2.586679126180375,
+      "rmse_c": 3.3800773534826396,
+      "mse_norm_clean": 0.1524887488481459,
+      "mae_c_clean": 2.578747185172354,
+      "rmse_c_clean": 3.371957011202477,
+      "mae_c_sentinel_windows": 3.217410468319559
+    }
+  },
+  "temp_mean_c": 9.250203962180697,
+  "temp_std_c": 8.635015642805945,
+  "train_seconds": 209.85870256999988,
+  "mean_epoch_seconds": 29.978473483000148,
+  "median_epoch_seconds": 29.18572873499943,
+  "environment": {
+    "python": "3.12.3",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "platform": "Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "gpus": [
+      "NVIDIA GeForce RTX 4060 Laptop GPU"
+    ]
+  }
+}

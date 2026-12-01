@@ -1,0 +1,27 @@
+{
+  "past": 360,
+  "future": 72,
+  "step": 6,
+  "n_val_windows": 119072,
+  "n_val_windows_with_sentinel": 372,
+  "temp_mean_c": 9.250203962180697,
+  "temp_std_c": 8.635015642805945,
+  "persistence_last": {
+    "mse_norm": 0.4283267311986243,
+    "mae_c": 4.38082051195915,
+    "rmse_c": 5.651330652597484,
+    "mse_norm_clean": 0.4288225538338807,
+    "mae_c_clean": 4.38280951979781,
+    "rmse_c_clean": 5.654600641393507,
+    "mae_c_sentinel_windows": 3.7461559139784946
+  },
+  "persistence_24h": {
+    "mse_norm": 0.15314367432135664,
+    "mae_c": 2.5895793301531844,
+    "rmse_c": 3.3791903790322153,
+    "mse_norm_clean": 0.15336692751083478,
+    "mae_c_clean": 2.5911090985678182,
+    "rmse_c_clean": 3.3816525776393846,
+    "mae_c_sentinel_windows": 2.1014516129032255
+  }
+}

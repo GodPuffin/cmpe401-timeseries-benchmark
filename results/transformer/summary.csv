@@ -1,0 +1,4 @@
+name,n_seeds,n_params,epochs,restored,train_acc,val_acc,test_acc,test_acc_std,s_epoch,attn_change,perm_acc,rev_acc,train_s,train_acc_std,val_acc_std
+official script (unseeded),1,29258,43,33,0.50690,0.53540,0.51590,,11.00000,n/a,n/a,n/a,n/a,,
+pool-channels-first,3,93130,107 139 110,97 129 100,0.93935,0.84558,0.84419,0.00537,8.95419,0,0.5068 ± 0.0164,0.8427 ± 0.0076,1092 ± 154,0.00826,0.02021
+embed32,3,542930,16 11 12,6 1 2,0.49352,0.52057,0.51591,0.00000,10.66251,0.00845,0.5159 ± 0.0000,0.5159 ± 0.0000,176 ± 28,0.00682,0.01130

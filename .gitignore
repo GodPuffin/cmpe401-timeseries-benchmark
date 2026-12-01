@@ -1,0 +1,23 @@
+# Model checkpoints and downloaded data (regenerable)
+*.keras
+*.h5
+checkpoints/
+data/
+# written to the working directory by the unmodified official scripts: the extracted Jena CSV
+# (timeseries_weather_forecasting.py) and numpy's download cache of the FordA files
+# (np.loadtxt on a URL, timeseries_classification_transformer.py)
+/jena_climate_2009_2016.csv
+/raw.githubusercontent.com/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,82 @@
+{
+  "model": "transformer",
+  "name": "embed32",
+  "seed": 3,
+  "smoke": false,
+  "command": "experiments/transformer_classification.py --name embed32 --embed-dim 32 --seed 3",
+  "config": {
+    "head_size": 256,
+    "num_heads": 4,
+    "ff_dim": 4,
+    "num_transformer_blocks": 4,
+    "mlp_units": [
+      128
+    ],
+    "dropout": 0.25,
+    "mlp_dropout": 0.4,
+    "learning_rate": 0.0001,
+    "batch_size": 64,
+    "epochs": 150,
+    "patience": 10,
+    "validation_split": 0.2,
+    "pooling_data_format": "channels_last",
+    "embed_dim": 32,
+    "results_dir": "results/transformer",
+    "data_dir": "data/FordA"
+  },
+  "n_params": 542930,
+  "n_train": 2880,
+  "n_val": 721,
+  "n_test": 1320,
+  "epochs_run": 12,
+  "early_stopped": true,
+  "best_epoch": 2,
+  "best_val_loss": 0.6933527588844299,
+  "best_val_accuracy": 0.5284327268600464,
+  "train_accuracy_at_best": 0.5013889074325562,
+  "test_loss": 0.6962716579437256,
+  "test_accuracy": 0.5159090757369995,
+  "test_confusion_matrix": [
+    [
+      681,
+      0
+    ],
+    [
+      639,
+      0
+    ]
+  ],
+  "train_seconds": 165.31483796999964,
+  "mean_epoch_seconds": 13.768553384999905,
+  "median_epoch_seconds": 10.675098234499274,
+  "diagnostics": {
+    "max_abs_weight_change_since_init": {
+      "Conv1D/kernel": 0.0029171109199523926,
+      "Conv1D/bias": 0.0022978850174695253,
+      "MultiHeadAttention/kernel": 0.0041967094875872135,
+      "MultiHeadAttention/bias": 0.0028971326537430286,
+      "LayerNormalization/gamma": 0.002428293228149414,
+      "LayerNormalization/beta": 0.0021160023752599955,
+      "Dense/kernel": 0.002845238894224167,
+      "Dense/bias": 0.0021843421272933483
+    },
+    "test_p_class1_std": 0.000568346178624779,
+    "test_p_class1_min_max": [
+      0.4394587278366089,
+      0.44482484459877014
+    ],
+    "test_fraction_predicted_class1": 0.0,
+    "test_majority_class_accuracy": 0.5159090909090909,
+    "test_accuracy_time_reversed": 0.5159090757369995,
+    "test_accuracy_time_permuted": 0.5159090757369995
+  },
+  "environment": {
+    "python": "3.12.3",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "platform": "Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "gpus": [
+      "NVIDIA GeForce RTX 4060 Laptop GPU"
+    ]
+  }
+}

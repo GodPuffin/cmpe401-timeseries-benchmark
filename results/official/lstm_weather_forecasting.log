@@ -1,0 +1,95 @@
+TF GPUs: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+== 2026-11-28 15:31:51 job start on Carbon
+NVIDIA GeForce RTX 4060 Laptop GPU, 621.14, 8188 MiB
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795908711.639198    2801 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795908712.721210    2801 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+tensorflow 2.21.0 | keras 3.15.1 | gpus: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795908714.018875    2827 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795908715.120217    2827 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Downloading data from https://storage.googleapis.com/tensorflow/tf-keras-datasets/jena_climate_2009_2016.csv.zip
+
+13568290/13568290 ━━━━━━━━━━━━━━━━━━━━ 3s 0us/step
+The selected parameters are: Pressure, Temperature, Saturation vapor pressure, Vapor pressure deficit, Specific humidity, Airtight, Wind speed
+W0000 00:00:1795908723.126279    2827 gpu_bfc_allocator.cc:47] Overriding orig_value setting because the TF_FORCE_GPU_ALLOW_GROWTH environment variable is set. Original config value was false.
+Input shape: (256, 120, 7)
+Target shape: (256, 1)
+Model: "functional"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ input_layer (InputLayer)        │ (None, 120, 7)         │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ lstm (LSTM)                     │ (None, 32)             │         5,120 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 1)              │            33 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 5,153 (20.13 KB)
+ Trainable params: 5,153 (20.13 KB)
+ Non-trainable params: 0 (0.00 B)
+/home/marcus/.venvs/cmpe401-timeseries-benchmark/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/10
+
+1169/1172 ━━━━━━━━━━━━━━━━━━━━ 0s 16ms/step - loss: 0.1941
+Epoch 1: val_loss improved from None to 0.15959, saving model to model_checkpoint.weights.h5
+
+Epoch 1: finished saving model to model_checkpoint.weights.h5
+
+1172/1172 ━━━━━━━━━━━━━━━━━━━━ 25s 20ms/step - loss: 0.1937 - val_loss: 0.1596
+Epoch 2/10
+
+1171/1172 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step - loss: 0.1298
+Epoch 2: val_loss improved from 0.15959 to 0.13614, saving model to model_checkpoint.weights.h5
+
+Epoch 2: finished saving model to model_checkpoint.weights.h5
+
+1172/1172 ━━━━━━━━━━━━━━━━━━━━ 24s 21ms/step - loss: 0.1297 - val_loss: 0.1361
+Epoch 3/10
+
+1170/1172 ━━━━━━━━━━━━━━━━━━━━ 0s 14ms/step - loss: 0.1158
+Epoch 3: val_loss did not improve from 0.13614
+
+1172/1172 ━━━━━━━━━━━━━━━━━━━━ 22s 18ms/step - loss: 0.1157 - val_loss: 0.1495
+Epoch 4/10
+
+1171/1172 ━━━━━━━━━━━━━━━━━━━━ 0s 19ms/step - loss: 0.1109
+Epoch 4: val_loss did not improve from 0.13614
+
+1172/1172 ━━━━━━━━━━━━━━━━━━━━ 26s 22ms/step - loss: 0.1109 - val_loss: 0.1532
+Epoch 5/10
+
+1171/1172 ━━━━━━━━━━━━━━━━━━━━ 0s 14ms/step - loss: 0.1082
+Epoch 5: val_loss did not improve from 0.13614
+
+1172/1172 ━━━━━━━━━━━━━━━━━━━━ 22s 18ms/step - loss: 0.1082 - val_loss: 0.1506
+Epoch 6/10
+
+1171/1172 ━━━━━━━━━━━━━━━━━━━━ 0s 18ms/step - loss: 0.1063
+Epoch 6: val_loss did not improve from 0.13614
+
+1172/1172 ━━━━━━━━━━━━━━━━━━━━ 24s 20ms/step - loss: 0.1063 - val_loss: 0.1420
+Epoch 7/10
+
+1169/1172 ━━━━━━━━━━━━━━━━━━━━ 0s 19ms/step - loss: 0.1055
+Epoch 7: val_loss did not improve from 0.13614
+
+1172/1172 ━━━━━━━━━━━━━━━━━━━━ 27s 23ms/step - loss: 0.1054 - val_loss: 0.1378
+/mnt/c/Users/Marcus/Documents/Code/cmpe401-timeseries-benchmark/baselines/timeseries_weather_forecasting.py:321: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+
+8/8 ━━━━━━━━━━━━━━━━━━━━ -2s -346627us/step
+/mnt/c/Users/Marcus/Documents/Code/cmpe401-timeseries-benchmark/baselines/timeseries_weather_forecasting.py:352: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+
+8/8 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step
+
+8/8 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step
+
+8/8 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step
+
+8/8 ━━━━━━━━━━━━━━━━━━━━ 0s 8ms/step
+== 2026-11-28 15:34:53 job end, wall time 182 s
